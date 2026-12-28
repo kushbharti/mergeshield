@@ -19,11 +19,11 @@ middleware still passes, because behavior is compared, not source code.
 A regression means rejection behavior changed. It does not prove data was exposed.
 
 ## Install
-Copy `.chainguard/mergeshield/` and `.chainguard/ci.yaml`. If you already have a `ci.yaml`,
-save ours as `.chainguard/mergeshield.yaml` instead. Then edit `settings.json`.
+Copy `mergeshield/` and `.chainguard/ci.yaml`. If you already have a `ci.yaml`,
+save ours as `mergeshield.yaml` instead. Then edit `settings.json`.
 Merge the installation into your main branch first, because settings are read from the base.
 
-## Configure (`.chainguard/mergeshield/settings.json`)
+## Configure (`mergeshield/settings.json`)
 | Key | Default | Meaning |
 |---|---|---|
 | `app_dir` | `.` | Folder to import from |
@@ -45,18 +45,18 @@ py -3.12 -m venv .venv
 pip install "fastapi==0.169.0" "httpx==0.28.1" pytest ruff mypy
 python -m pytest
 ruff check .
-mypy .chainguard/mergeshield
+mypy mergeshield
 ```
 
 ## Reproduce fail, fix, pass
 ```powershell
 git init; git add -A; git commit -m "protected baseline"
-python .chainguard/mergeshield/scan.py --base HEAD    # PASS
+python mergeshield/scan.py --base HEAD    # PASS
 # In demo-app/app/main.py change @app.get("/profile", dependencies=[Depends(user)])
 # to @app.get("/profile")
-python .chainguard/mergeshield/scan.py --base HEAD    # FAILED: 401 to 200
+python mergeshield/scan.py --base HEAD    # FAILED: 401 to 200
 git restore demo-app/app/main.py
-python .chainguard/mergeshield/scan.py --base HEAD    # PASS
+python mergeshield/scan.py --base HEAD    # PASS
 ```
 The demo covers endpoint, router and middleware protection, POST, DELETE and path parameters.
 Application-wide protection is covered in the tests. All data is fictional.

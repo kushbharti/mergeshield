@@ -55,17 +55,17 @@ def run(tmp_path, base, head, settings=None, head_settings=None, rev="HEAD"):
         (tmp_path / "app/__init__.py").touch()
         (tmp_path / "app/main.py").write_text(source)
         if cfg is not None:
-            (tmp_path / ".chainguard/mergeshield/settings.json").write_text(cfg)
+            (tmp_path / "mergeshield/settings.json").write_text(cfg)
 
-    shutil.copytree(ROOT / ".chainguard", tmp_path / ".chainguard")
-    (tmp_path / ".chainguard/mergeshield/settings.json").unlink()
+    shutil.copytree(ROOT / "mergeshield", tmp_path / "mergeshield")
+    (tmp_path / "mergeshield/settings.json").unlink()
     write(base, settings)
     git("init", "-q")
     git("add", "-A")
     git("commit", "-qm", "base")
     write(head, head_settings)
     out = tmp_path / "report.json"
-    p = subprocess.run([sys.executable, ".chainguard/mergeshield/scan.py", "--base", rev,
+    p = subprocess.run([sys.executable, "mergeshield/scan.py", "--base", rev,
                         "--json", str(out)], check=False, cwd=tmp_path, capture_output=True, text=True,
                        env={**os.environ, "CHAINGUARD_BASE_REVISION": ""})
     return p.returncode, json.loads(out.read_text())

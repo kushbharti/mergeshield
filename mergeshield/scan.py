@@ -11,7 +11,7 @@ from pathlib import Path
 
 DEFAULTS = {"app_dir": ".", "app": "app.main:app", "requirements": "requirements.txt",
             "env": {}, "exclude": [], "path_params": {}, "bodies": {}, "timeout": 60}
-SETTINGS = ".chainguard/mergeshield/settings.json"
+SETTINGS = "mergeshield/settings.json"
 REJECTED = (401, 403)
 
 
@@ -52,7 +52,7 @@ def app_exists(root, cfg):
 def uses_fastapi(root):
     return any(re.search(r"^\s*(from|import) fastapi\b", f.read_text("utf-8", "ignore"), re.MULTILINE)
                for f in Path(root).rglob("*.py")
-               if not {".chainguard", "tests", ".venv", "venv"} & set(f.relative_to(root).parts))
+               if not {"mergeshield", "tests", ".venv", "venv"} & set(f.relative_to(root).parts))
 
 
 def install(app_dir, cfg, tmp, label):
