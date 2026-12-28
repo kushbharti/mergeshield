@@ -18,7 +18,7 @@ async def guard_internal(request: Request, call_next):
     return await call_next(request)
 
 
-@app.get("/profile", dependencies=[Depends(user)])
+@app.get("/profile")
 def profile():
     return {"email": "demo@example.com"}
 
